@@ -1,0 +1,533 @@
+<!-- =========================================================================
+   Hampton School for Girls — style.css
+   Web Programming (CIT2011) Group Project
+
+   Group Members:
+     - [Jaheim Hall ]      | ID: [2101766] 
+     - [Jaya Beckford]  | ID: [2301522]  
+     - [Dante Morris]      | ID: [2407185] 
+     - [Kevaughn West]      | ID: [1807925] 
+     ========================================================================= -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hampton School Jamaica</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Poppins:wght@400;500;600;700;800&family=Roboto+Condensed:wght@400;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+        
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container top-bar-inner">
+            <div class="top-bar-left">
+                <a href="#">JOIN WITH US</a>
+                <a href="mailto:hamptonschool.high.seh@moey.gov.jm"><i class="fas fa-envelope"></i> hamptonschool.high.seh@moey.gov.jm</a>
+                <a href="tel:8769665161"><i class="fas fa-phone-alt"></i> 876 - 966 - 5161</a>
+            </div>
+            <div class="top-bar-right">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header class="main-header">
+        <div class="container header-inner">
+            <a href="#" class="logo">
+                <img src="images/logo.png" alt="Hampton School Logo">
+            </a>
+            <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i> Menu</button>
+            
+            <nav class="main-nav" id="mainNav">
+                <ul>
+                    <li><a href="#" class="active">Home</a></li>
+                    <!-- Trigger for the Admin Modal -->
+                    <li><a href="#" id="openAdminBtn" style="color: var(--accent-orange);"><i class="fas fa-user-shield"></i> Admin Portal</a></li>
+                    <li><a href="#">Resources</a></li>
+                    <li>
+                        <a href="#">Academics <i class="fas fa-chevron-down"></i></a>
+                        <ul class="sub-menu">
+                            <li><a href="#">Request Transcript</a></li>
+                            <li><a href="#">Calendar</a></li>
+                            <li><a href="#">Student Achievements</a></li>
+                            <li><a href="#">Departments & Faculty</a></li>
+                            <li><a href="#">Curriculum</a></li>
+                        </ul>                        
+                    </li>
+                    <li>
+                        <a href="#">About Us <i class="fas fa-chevron-down"></i></a>
+                        <ul class="sub-menu">
+                            <li><a href="#">Mission | Vision | Core Values</a></li>
+                            <li><a href="#">Who We Are</a></li>
+                        </ul>                                                   
+                    </li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Slider -->
+    <section class="hero">
+        <div class="hero-slides" id="heroSlider">
+            <div class="hero-slide active" style="background-image: url('images/slider1-1.png');">
+                <div class="container hero-content">
+                    <h1>Building Leaders Since 1858.</h1>
+                    <p>The school was established with funds bequeathed by Robert Munro in his will dated January 21st, 1797, to his nephew Caleb Dickenson.</p>
+                    <a href="#" class="btn btn-orange">Read More</a>
+                </div>
+            </div>
+            <div class="hero-slide" style="background-image: url('images/slider1-2.png');">
+                <div class="container hero-content">
+                    <h1>Empowering Young Women for Excellence.</h1>
+                    <p>Hampton School is dedicated to nurturing well-rounded young ladies who excel academically, socially, and personally.</p>
+                    <a href="#" class="btn btn-orange">Learn More</a>
+                </div>
+            </div>
+            <div class="hero-slide" style="background-image: url('images/slider3.png');">
+                <div class="container hero-content">
+                    <h1>A Future of Opportunity.</h1>
+                    <p>Hampton School stands as a beacon of excellence, celebrating a rich legacy of achievement while empowering students to embrace a future filled with boundless opportunities.</p>
+                    <a href="#" class="btn btn-orange">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Links Blocks -->
+    <section class="quick-links">
+        <a href="#" class="quick-box box-teal">
+            <img src="https://hamptonschool.edu.jm/wp-content/uploads/2024/12/school.png" alt="MySchool">
+            <h3>MySchool</h3>
+        </a>
+        <a href="#" class="quick-box box-red">
+            <img src="https://hamptonschool.edu.jm/wp-content/uploads/2024/12/department.png" alt="Departments">
+            <h3>Departments</h3>
+        </a>
+        <a href="#" class="quick-box box-blue">
+            <img src="https://hamptonschool.edu.jm/wp-content/uploads/2024/12/graduation-hat.png" alt="Achievements">
+            <h3>Achievements</h3>
+        </a>
+        <a href="#" class="quick-box box-yellow">
+            <img src="https://hamptonschool.edu.jm/wp-content/uploads/2024/12/back-to-school.png" alt="Calendar">
+            <h3>Calendar</h3>
+        </a>
+    </section>
+
+    <!-- Genesis Section -->
+    <section class="section welcome-section">
+        <div class="container split-layout">
+            <div class="welcome-images">
+                <img src="images/overlapped.png" alt="Hampton School" class="img-main">
+                <img src="images/behind-overlap.png" alt="Students" class="img-overlap">
+            </div>
+            <div class="welcome-text">
+                <h2 class="section-title">The Genesis and Evolution of Hampton School</h2>
+                <p><strong>Hampton School began in 1858 on the campus of the Potsdam College' (now Munro College) in St. Elizabeth, with Miss Elizabeth Ramson as Headmistress.</strong></p>
+                <p>Hampton School, nestled in the Santa Cruz Mountains, Malvern, St. Elizabeth, was established in 1858 with funds bequeathed by Robert Hugh Munro to his nephew Caleb Dickenson in a will dated January 21, 1797.</p>
+                <a href="#" class="btn btn-blue">Read More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- What We Offer Section -->
+    <section class="offer-section">
+        <div class="offer-split">
+            <div class="offer-image">
+                <img src="images/video-cover1.png" alt="Video Cover">
+                <button class="play-btn"><i class="fas fa-play"></i></button>
+            </div>
+            <div class="offer-content">
+                <h2>What We Offer</h2>
+                <div class="offer-item">
+                    <img src="https://hamptonschool.edu.jm/wp-content/themes/learning-point-pro/images/our-facilities-1.png" alt="Icon">
+                    <div>
+                        <h4>Our Legacy</h4>
+                        <p>Since 1858, Hampton has nurtured courage, courtesy, and academic success.</p>
+                    </div>
+                </div>
+                <div class="offer-item">
+                    <img src="https://hamptonschool.edu.jm/wp-content/themes/learning-point-pro/images/our-facilities-2.png" alt="Icon">
+                    <div>
+                        <h4>Boarding and Education</h4>
+                        <p>A nurturing all-girls boarding school in Malvern, Jamaica.</p>
+                    </div>
+                </div>
+                <div class="offer-item">
+                    <img src="https://hamptonschool.edu.jm/wp-content/themes/learning-point-pro/images/our-facilities-3.png" alt="Icon">
+                    <div>
+                        <h4>Historic Campus</h4>
+                        <p>Featuring a beautiful chapel and modern learning spaces.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Top Achievers Section -->
+    <section class="section achievers-section">
+        <div class="container">
+            <h2 class="section-title text-center">Top Achievers</h2>
+            <p class="section-subtitle text-center">The top 4 students for the past school term at Hampton School have shown exceptional dedication and excellence in academics, leadership, and extracurricular activities. Their achievements are a true reflection of hard work and commitment.</p>
+            
+            <div class="achievers-grid">
+                <div class="achiever-card">
+                    <img src="images/a.bent.png" alt="Amaelia Bent">
+                    <div class="achiever-info">
+                        <h4>Amaelia Bent</h4>
+                        <span><i class="far fa-clock"></i> Grade 7</span>
+                        <span><i class="far fa-folder-open"></i> Avg: 94.4%</span>
+                        <a href="#" class="view-btn">View</a>
+                    </div>
+                </div>
+                <div class="achiever-card">
+                    <img src="images/j.ebanks.png" alt="Jayla Ebanks">
+                    <div class="achiever-info">
+                        <h4>Jayla Ebanks</h4>
+                        <span><i class="far fa-clock"></i> Grade 8</span>
+                        <span><i class="far fa-folder-open"></i> Avg: 95.9%</span>
+                        <a href="#" class="view-btn">View</a>
+                    </div>
+                </div>
+                <div class="achiever-card">
+                    <img src="images/T.shaw.png" alt="T'Andra Shaw">
+                    <div class="achiever-info">
+                        <h4>T'Andra Shaw</h4>
+                        <span><i class="far fa-clock"></i> Grade 9</span>
+                        <span><i class="far fa-folder-open"></i> Avg: 94.8%</span>
+                        <a href="#" class="view-btn">View</a>
+                    </div>
+                </div>
+                <div class="achiever-card">
+                    <img src="images/g.ridgard.png" alt="Grace Ridgard">
+                    <div class="achiever-info">
+                        <h4>Grace Ridgard</h4>
+                        <span><i class="far fa-clock"></i> Grade 10</span>
+                        <span><i class="far fa-folder-open"></i> Avg: 91.4%</span>
+                        <a href="#" class="view-btn">View</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <h2 class="section-title text-center text-white">Our Achievements</h2>
+            <p class="section-subtitle text-center text-white">Hampton School excels in academics and personal growth, offering diverse programs, a thriving student body, generous scholarships, impactful alumni, and a legacy of empowering young women for success.</p>
+            
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <img src="https://hamptonschool.edu.jm/wp-content/themes/learning-point-pro/images/counter-1.png" alt="Icon">
+                    <div><span class="stat-num">14+</span><span class="stat-label">Academic Departments</span></div>
+                </div>
+                <div class="stat-box">
+                    <img src="https://hamptonschool.edu.jm/wp-content/themes/learning-point-pro/images/counter-2.png" alt="Icon">
+                    <div><span class="stat-num">5k+</span><span class="stat-label">Students Enrolled</span></div>
+                </div>
+                <div class="stat-box">
+                    <img src="https://hamptonschool.edu.jm/wp-content/themes/learning-point-pro/images/counter-3.png" alt="Icon">
+                    <div><span class="stat-num">212</span><span class="stat-label">Scholarships Granted</span></div>
+                </div>
+                <div class="stat-box">
+                    <img src="https://hamptonschool.edu.jm/wp-content/themes/learning-point-pro/images/counter-4.png" alt="Icon">
+                    <div><span class="stat-num">124</span><span class="stat-label">Distinguished Alumni</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Boarding Section -->
+    <section class="section boarding-section">
+        <div class="container split-layout">
+            <div class="boarding-text">
+                <h2 class="section-title">Study in a supportive, secure environment</h2>
+                <p><strong>Welcome to Hampton Dorm, where comfort and community come together to create the perfect living environment for our students.</strong></p>
+                <p>At Hampton Dorm, we offer a comfortable and supportive living environment where students can focus on their personal and academic growth. With spacious accommodations and a strong sense of community, we create a place where every resident can thrive and build lasting connections.</p>
+                <a href="#" class="btn btn-blue">Apply Now</a>
+            </div>
+            <div class="boarding-images">
+                <div class="yellow-square"></div>
+                <img src="https://hamptonschool.edu.jm/wp-content/uploads/2024/12/makelanguage.png" alt="Boarding">
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Clubs Section -->
+    <section class="section clubs-section">
+        <div class="container">
+            <h2 class="section-title text-center">Service Clubs</h2>
+            <div class="clubs-grid">
+                <div class="club-item">
+                    <div class="club-circle"><img src="https://hamptonschool.edu.jm/wp-content/uploads/2024/12/4h-clubs-1.png" alt="4H"></div>
+                    <h4>Loam Club</h4>
+                </div>
+                <div class="club-item">
+                    <div class="club-circle"><img src="https://hamptonschool.edu.jm/wp-content/themes/learning-point-pro/images/you-learn-2.png" alt="Key"></div>
+                    <h4>Key Club</h4>
+                </div>
+                <div class="club-item">
+                    <div class="club-circle"><img src="https://hamptonschool.edu.jm/wp-content/themes/learning-point-pro/images/you-learn-3.png" alt="Interact"></div>
+                    <h4>Interact Club</h4>
+                </div>
+                <div class="club-item">
+                    <div class="club-circle"><img src="https://hamptonschool.edu.jm/wp-content/themes/learning-point-pro/images/you-learn-4.png" alt="ISCF"></div>
+                    <h4>ISCF Club</h4>
+                </div>
+                <div class="club-item">
+                    <div class="club-circle"><img src="https://hamptonschool.edu.jm/wp-content/themes/learning-point-pro/images/you-learn-5.png" alt="More"></div>
+                    <h4>More Clubs</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Section -->
+    <section class="section why-choose-section">
+        <div class="container split-layout">
+            <div class="why-text">
+                <h2 class="section-title">Why Choose Hampton School?</h2>
+                <div class="features-grid">
+                    <div class="feature">
+                        <img src="https://hamptonschool.edu.jm/wp-content/themes/learning-point-pro/images/chooseus-3.png" alt="Alumni">
+                        <h4>Alumni Achievements</h4>
+                        <p>Our alumni have gone on to achieve great success in various fields.</p>
+                    </div>
+                    <div class="feature">
+                        <img src="https://hamptonschool.edu.jm/wp-content/themes/learning-point-pro/images/chooseus-2.png" alt="Accreditation">
+                        <h4>Accreditation and Certification</h4>
+                        <p>Hampton School is accredited and recognized for its high academic standards.</p>
+                    </div>
+                    <div class="feature">
+                        <img src="https://hamptonschool.edu.jm/wp-content/themes/learning-point-pro/images/chooseus-4.png" alt="History">
+                        <h4>Rich History and Tradition of Excellence</h4>
+                        <p>As one of the oldest boarding schools in Jamaica, Hampton School has a legacy of excellence.</p>
+                    </div>
+                    <div class="feature">
+                        <img src="https://hamptonschool.edu.jm/wp-content/themes/learning-point-pro/images/chooseus-1.png" alt="Resources">
+                        <h4>Resources</h4>
+                        <p>Our extensive library offers a wealth of resources, supporting students' academic growth and fostering a love of reading.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="why-image">
+                <img src="https://hamptonschool.edu.jm/wp-content/uploads/2025/01/why-choose-us-2.png" alt="Students">
+            </div>
+        </div>
+    </section>
+
+    <!-- Choir Section -->
+    <section class="section choir-section">
+        <div class="container split-layout">
+            <div class="choir-image">
+                <img src="https://hamptonschool.edu.jm/wp-content/uploads/2025/01/video-cover2-1.png" alt="Choir Video">
+                <button class="play-btn"><i class="fas fa-play"></i></button>
+            </div>
+            <div class="choir-text">
+                <h2 class="section-title">Hampton School Choir: The Pride of Hampton</h2>
+                <p>Hamptonia, Hampton School's prestigious choir department, is a sanctuary where voices come together to create beautiful music.</p>
+                <div class="features-grid">
+                    <div class="feature">
+                        <img src="https://hamptonschool.edu.jm/wp-content/themes/learning-point-pro/images/chooseus-5.png" alt="Leadership">
+                        <h4>Expert Leadership</h4>
+                        <p>Guiding voices to achieve harmony and excellence.</p>
+                    </div>
+                    <div class="feature">
+                        <img src="https://hamptonschool.edu.jm/wp-content/themes/learning-point-pro/images/chooseus-6.png" alt="Experience">
+                        <h4>Gain Experience</h4>
+                        <p>Immerse yourself in performances and build lifelong skills in harmony and teamwork.</p>
+                    </div>
+                </div>
+                <a href="#" class="btn btn-blue">Join Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h3>ABOUT US</h3>
+                <p>Hampton School is an all-girls boarding school located in Malvern, Jamaica.</p>
+                <p><i class="fas fa-envelope"></i> <a href="mailto:hamptonschool.high.seh@moey.gov.jm">hamptonschool.high.seh@moey.gov.jm</a></p>
+                <p><i class="fas fa-phone-alt"></i> <a href="tel:8769665161">876 - 966 - 5161</a></p>
+                <p><i class="fas fa-map-marker-alt"></i> Hampton School Malvern, St. Elizabeth, Jamaica</p>
+            </div>
+            <div class="footer-col">
+                <h3>MENU</h3>
+                <p><i class="fas fa-envelope"></i> <a href="mailto:hamptonschool.high.seh@moey.gov.jm">hamptonschool.high.seh@moey.gov.jm</a></p>
+                <p><i class="fas fa-phone-alt"></i> <a href="tel:8769665161">876 - 966 - 5161</a></p>
+                <p><i class="fas fa-map-marker-alt"></i> Hampton School Malvern, St. Elizabeth, Jamaica</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container footer-bottom-inner">
+                <p>Copyright &copy; 2025 Hampton School, All Right Reserved</p>
+                <p>Design by <a href="#">Original website by Kode Studios replicated for CIT2011 Group project</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="#" class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></a>
+
+    <!-- ========================================== -->
+    <!-- ADMIN DASHBOARD MODAL (HIDDEN BY DEFAULT)  -->
+    <!-- ========================================== -->
+    <div id="adminDashboard" class="admin-modal">
+        <div class="admin-modal-content">
+            
+            <!-- Close Button -->
+            <button class="close-admin-btn" id="closeAdminBtn"><i class="fas fa-times"></i> Close Dashboard</button>
+
+            <!-- Topbar -->
+            <div class="admin-topbar">
+                <div class="container">
+                    <span>Admin Portal</span>
+                    <p style="color: #ccc; font-size: 0.8rem; margin-top: 5px;">Logged in as: Administrator</p>
+                </div>
+            </div>
+
+            <!-- Header -->
+            <header class="admin-header">
+                <div class="container">
+                    <div class="brand">
+                        <div class="logo">H</div>
+                        <div>
+                            <h1>Hampton School</h1>
+                            <p>Admin Dashboard</p>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Banner & Summary -->
+            <section class="admin-banner">
+                <div class="container">
+                    <h2>Welcome, Administrator</h2>
+                    <p>Manage school data and student records.</p>
+                    
+                    <div class="summary">
+                        <div class="box">
+                            <span class="number">1,250</span>
+                            Total Students
+                        </div>
+                        <div class="box">
+                            <span class="number">45</span>
+                            Teachers
+                        </div>
+                        <div class="box">
+                            <span class="number">12</span>
+                            Departments
+                        </div>
+                        <div class="box">
+                            <span class="number">3</span>
+                            Pending Applications
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Main Section -->
+            <section class="admin-section light">
+                <div class="container">
+                    <h2 class="title">Student Management</h2>
+                    <p class="intro">Add, edit, or remove student records below.</p>
+
+                    <div class="panel">
+                        <h3>Add New Student</h3>
+                        <form>
+                            <div class="grid">
+                                <div class="field">
+                                    <label>First Name</label>
+                                    <input type="text" placeholder="Enter first name">
+                                </div>
+                                <div class="field">
+                                    <label>Last Name</label>
+                                    <input type="text" placeholder="Enter last name">
+                                </div>
+                                <div class="field">
+                                    <label>Grade Level</label>
+                                    <select>
+                                        <option>Grade 7</option>
+                                        <option>Grade 8</option>
+                                        <option>Grade 9</option>
+                                        <option>Grade 10</option>
+                                        <option>Grade 11</option>
+                                    </select>
+                                </div>
+                                <div class="field">
+                                    <label>Status</label>
+                                    <select>
+                                        <option>Active</option>
+                                        <option>Inactive</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="buttons">
+                                <button type="submit" class="button">Save Student</button>
+                                <button type="reset" class="button grey">Clear</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="panel">
+                        <h3>Current Students</h3>
+                        <div class="scroll">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Name</th>
+                                        <th>Grade</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>001</td>
+                                        <td>Amaelia Bent</td>
+                                        <td>7</td>
+                                        <td><span class="badge active">Active</span></td>
+                                        <td>
+                                            <button class="small edit">Edit</button>
+                                            <button class="small delete">Delete</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>002</td>
+                                        <td>Jayla Ebanks</td>
+                                        <td>8</td>
+                                        <td><span class="badge active">Active</span></td>
+                                        <td>
+                                            <button class="small edit">Edit</button>
+                                            <button class="small delete">Delete</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+        </div>
+    </div>
+    <!-- ========================================== -->
+
+    <script src="JS.js"></script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<!--
+  TASK 2: Authentication & State Database Manager
+  School: Hampton School - Malvern, St. Elizabeth, Jamaica
+  Course: Web Programming (CIT2011)
+  Lab: Monday @ 6pm - 8pm
+  Group Members: Kevaughn West 1807925
+                 Jaheim Hall 2101766
+                 Jaya Beckford 2301522
+                 Dante Morris 2407185
+-->
+
+<!--Header and style format repurposed from task 1-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hampton School - Portal Login</title>
+  <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+  
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a href="index.html" class="brand">
+        <span class="logo">H</span>
+        <div>
+          <h1>Hampton School - Admin Portal</h1>
+          <p>Where Women Change the Landscape</p>
+        </div>
+      </a>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="#" class="brand">
+                <div class="logo-icon"><i class="fa-solid fa-infinity"></i></div>
+                <div class="brand-text">
+                    <h1>Hampton School</h1>
+                    <p>Where Women Change the Landscape</p>
+                </div>
+            </a>
+      <nav class="menu" id="menu">
+        <a href="index.html">HOME</a>
+        <a href="instructor.html">INSTRUCTOR</a>
+        <a href="#entry">GRADE ENTRY</a>
+        <a href="#report">REPORT CARD</a>
+        <a href="login.html">LOG OUT</a>
+      </nav>
+      <button type="button" class="toggle" aria-label="Open menu"
+              onclick="document.getElementById('menu').classList.toggle('open')">&#9776;</button>
+    </div>
+  </header>
+     <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+              <i class="fa-solid fa-bars"></i>
+          </button>
+      </div>
+  </header>
+    
+
+  <main>
+    <section>
+      <h2>Sign In</h2>
+
+      <!-- Authentication for administrative users-->
+      <form id="loginForm">
+        <label for="username">Username</label>
+        <input type="text" id="username" required
+               pattern="[A-Za-z0-9]{4,20}"
+               title="4 to 20 letters or numbers">
+
+        <label for="password">Password</label>
+        <input type="password" id="password" required minlength="6">
+
+        <label for="role">Role</label>
+        <select id="role" required>
+          <option value="">-- Select role --</option>
+          <option value="Administrator">Administrator</option>
+          <option value="Teacher">Teacher</option>
+        </select>
+
+        <button type="submit">Login</button>
+        <p id="loginMessage" role="alert"></p>
+      </form>
+    </section>
+  </main>
+
+   <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h3>ABOUT US</h3>
+                <p>Hampton School is an all-girls boarding school located in Malvern, Jamaica.</p>
+                <ul class="footer-contact">
+                    <li><i class="fa-solid fa-envelope"></i> hamptonschool.high.seh@moey.gov.jm</li>
+                    <li><i class="fa-solid fa-phone"></i> 876 - 966 - 5161</li>
+                    <li><i class="fa-solid fa-location-dot"></i> Hampton School Malvern, St. Elizabeth, Jamaica</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>MENU</h3>
+                <ul class="footer-links">
+                    <li><i class="fa-solid fa-envelope"></i> hamptonschool.high.seh@moey.gov.jm</li>
+                    <li><i class="fa-solid fa-phone"></i> 876 - 966 - 5161</li>
+                    <li><i class="fa-solid fa-location-dot"></i> Hampton School Malvern, St. Elizabeth, Jamaica</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>Copyright © 2025 Hampton School, All Right Reserved</p>
+                <p>Replicated for CIT2011 Group Project</p>
+            </div>
+        </div>
+    </footer>
+
+  <script>
+    // The page that the user is sent to depending on their role
+    var adminPage = "admin.html";
+    var teacherPage = "instructor.html";
+
+    
+    // Passwords are only text 
+    //Default users for testing
+    var defaultUsers = [
+      { username: "admin01", password: "Admin1234", role: "Administrator",
+        name: "System Admin", subjects: [] },
+      { username: "teacher07", password: "Teacher1234", role: "Teacher",
+        name: "Mrs. Brown", subjects: ["Mathematics", "Information Technology"] },
+      { username: "teacher09", password: "Teacher4321", role: "Teacher",
+        name: "Mr. Campbell", subjects: ["English Language, Integrated Science"] }
+    ];
+
+    // Accounts are always refreshed so changes to defaultUsers are effective
+    localStorage.setItem("portalUsers", JSON.stringify(defaultUsers));
+
+    var defaultSubjects = ["Mathematics", "English Language", "Information Technology", "Integrated Science"];
+
+    var defaultStudents = [
+      { id: "HS0554", name: "Kaitlin Williams", classGroup: "Grade 10A", semester: "Semester 1",
+        subjects: ["Mathematics", "English Language", "Information Technology"] },
+      { id: "HS0546", name: "Kayla Johnson", classGroup: "Grade 10A", semester: "Semester 1",
+        subjects: ["Mathematics", "English Language"] },
+      { id: "HS0476", name: "Jordan Reid", classGroup: "Grade 11B", semester: "Semester 1",
+        subjects: ["Mathematics", "Information Technology"] },
+      { id: "HS0420", name: "Shanice Clarke", classGroup: "Grade 11B", semester: "Semester 2",
+        subjects: ["English Language", "Information Technology"] }
+    ];
+
+    // Saves a value only if the key doesn't exist yet. Changes made by users remain through refreshing
+    function savemissing(key, value) {
+      if (localStorage.getItem(key) === null) {
+        localStorage.setItem(key, JSON.stringify(value));
+      }
+    }
+
+    // Sets the database in localStorage
+    function setUpDatabase() {
+      savemissing("portalUsers", defaultUsers);
+      savemissing("portalSubjects", defaultSubjects);
+      savemissing("portalStudents", defaultStudents);
+      savemissing("portalGrades", []);
+    }
+
+    // Opening the login page ends any earlier session
+    sessionStorage.removeItem("portalSession");
+    setUpDatabase();
+    document.getElementById("loginForm").addEventListener("submit", handleLogin);
+
+    // Return the matching user, or null if there is none
+    function findUser(username, password, role) {
+      var users = JSON.parse(localStorage.getItem("portalUsers"));
+      for (var i = 0; i < users.length; i++) {
+        if (users[i].username === username &&
+            users[i].password === password &&
+            users[i].role === role) {
+          return users[i];
+        }
+      }
+      return null;
+    }
+
+    // Runs when the login form passes the HTML5 checks
+    function handleLogin(event) {
+      event.preventDefault();
+
+      var username = document.getElementById("username").value.trim();
+      var password = document.getElementById("password").value;
+      var role = document.getElementById("role").value;
+      var user = findUser(username, password, role);
+
+      if (user === null) {
+        document.getElementById("loginMessage").textContent =
+          "Invalid or incorrect username, password or role. Please try again.";
+        return;
+      }
+
+      // Session lasts until the tab closes or the user logs out
+      var session = { username: user.username, role: user.role, name: user.name };
+      sessionStorage.setItem("portalSession", JSON.stringify(session));
+
+      if (user.role === "Administrator") {
+        window.location.replace(adminPage);
+      } else {
+        window.location.replace(teacherPage);
+      }
+    }
+  </script>
+  
+</body>
+</html>

@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<!--
+  School   : Hampton School, Malvern, St. Elizabeth
+  Course   : Web Programming (CIT2011)
+  Lab      : Monday @ 6pm - 8pm
+  Members  : Kevaughn West 1807925
+             Jaheim Hall 2101766
+             Jaya Beckford 2301522
+             Dante Morris 2407185
+-->
+
+<!--Header and style format repurposed from task 1-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Panel | Hampton School Portal</title>
+  <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+  <style>
+    /*Minimal added style feature not present in stylesheet*/
+    button:disabled, select:disabled { opacity: 0.5; }
+    #reportCard h3 { margin-top: 20px; }
+    #reportCard table { margin: 12px 0; }
+
+    @media print {
+      .topbar, header, .banner, footer, .noPrint { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <span>TEACHER PORTAL</span>
+      <a href="mailto:hamptonschool.high.seh@moey.gov.jm">hamptonschool.high.seh@moey.gov.jm</a>
+      <a href="tel:8769665161">876-966-5161</a>
+    </div>
+  </div>
+
+  <header>
+    <div class="container">
+      <a href="index.html" class="brand">
+        <span class="logo">H</span>
+        <div>
+          <h1>Hampton School</h1>
+          <p>Where Women Change the Landscape</p>
+        </div>
+      </a>
+      <nav class="menu" id="menu">
+        <a href="index.html">HOME</a>
+        <a href="instructor.html">INSTRUCTOR</a>
+        <a href="#entry">GRADE ENTRY</a>
+        <a href="#report">REPORT CARD</a>
+        <a href="login.html">LOG OUT</a>
+      </nav>
+      <button type="button" class="toggle" aria-label="Open menu"
+              onclick="document.getElementById('menu').classList.toggle('open')">&#9776;</button>
+    </div>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+              <i class="fa-solid fa-bars"></i>
+          </button>
+      </div>
+  </header>
+
+  <main>
+    <section class="banner">
+      <div class="container">
+        <h2>Teacher Dashboard</h2>
+        <p id="welcomeText"></p>
+      </div>
+    </section>
+
+    <section class="section noPrint" id="entry">
+      <div class="container">
+        <h2 class="title">Grade Entry</h2>
+        <p class="intro">Choose a subject and class, load the students, enter each score out of 100, then select Save All Grades.</p>
+
+        <div class="panel">
+          <h3>Choose Subject and Class</h3>
+          <div class="filters">
+            <div class="field">
+              <label for="subjectSelect">Subject</label>
+              <select id="subjectSelect"></select>
+            </div>
+            <div class="field">
+              <label for="classSelect">Class</label>
+              <select id="classSelect" disabled></select>
+            </div>
+          </div>
+          <div class="buttons">
+            <button type="button" class="button" id="loadButton" disabled>Load Students</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Enter Grades</h3>
+          <form id="gradeForm">
+            <div class="scroll">
+              <table class="matrix">
+                <thead>
+                  <tr><th>Student ID</th><th>Name</th><th>Score (0-100)</th></tr>
+                </thead>
+                <tbody id="gradeBody"></tbody>
+              </table>
+            </div>
+            <p id="gradeMessage" class="status good" role="status"></p>
+            <div class="buttons">
+              <button type="submit" class="button" id="saveButton" disabled>Save All Grades</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section light" id="report">
+      <div class="container">
+        <h2 class="title noPrint">Report Card</h2>
+        <div class="panel">
+          <div class="noPrint">
+            <div class="filters">
+              <div class="field">
+                <label for="studentSelect">Student</label>
+                <select id="studentSelect"></select>
+              </div>
+            </div>
+            <div class="buttons">
+              <button type="button" class="button" id="reportButton">Generate Report</button>
+              <button type="button" class="button grey" id="printButton">Print</button>
+            </div>
+          </div>
+          <article id="reportCard" class="scroll"></article>
+          <p class="key">Grade scale: A (80-100), B (70-79), C (60-69), D (50-59), F (below 50)</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h3>ABOUT US</h3>
+                <p>Hampton School is an all-girls boarding school located in Malvern, Jamaica.</p>
+                <ul class="footer-contact">
+                    <li><i class="fa-solid fa-envelope"></i> hamptonschool.high.seh@moey.gov.jm</li>
+                    <li><i class="fa-solid fa-phone"></i> 876 - 966 - 5161</li>
+                    <li><i class="fa-solid fa-location-dot"></i> Hampton School Malvern, St. Elizabeth, Jamaica</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>MENU</h3>
+                <ul class="footer-links">
+                    <li><i class="fa-solid fa-envelope"></i> hamptonschool.high.seh@moey.gov.jm</li>
+                    <li><i class="fa-solid fa-phone"></i> 876 - 966 - 5161</li>
+                    <li><i class="fa-solid fa-location-dot"></i> Hampton School Malvern, St. Elizabeth, Jamaica</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>Copyright © 2025 Hampton School, All Right Reserved</p>
+                <p>Replicated for CIT2011 Group Project</p>
+            </div>
+        </div>
+    </footer>
+
+  <script>
+    var loginPage = "login.html";
+
+    // Global memory arrays, filled from localStorage
+    var users = JSON.parse(localStorage.getItem("portalUsers")) || [];
+    var students = JSON.parse(localStorage.getItem("portalStudents")) || [];
+    var grades = JSON.parse(localStorage.getItem("portalGrades")) || [];
+    var session = JSON.parse(sessionStorage.getItem("portalSession"));
+
+    // The subject and students currently shown in the grade table
+    var loadedSubject = "";
+    var loadedStudents = [];
+
+    var subjectSelect = document.getElementById("subjectSelect");
+    var classSelect = document.getElementById("classSelect");
+    var studentSelect = document.getElementById("studentSelect");
+    var loadButton = document.getElementById("loadButton");
+    var saveButton = document.getElementById("saveButton");
+    var gradeBody = document.getElementById("gradeBody");
+    var gradeMessage = document.getElementById("gradeMessage");
+    var reportCard = document.getElementById("reportCard");
+
+    // ---------- Helpers ----------
+    function addOption(list, value, text) {
+      var option = document.createElement("option");
+      option.value = value;
+      option.textContent = text;
+      list.appendChild(option);
+    }
+
+    function addRow(tableBody, values, cellType) {
+      var row = tableBody.insertRow();
+      for (var i = 0; i < values.length; i++) {
+        var cell = document.createElement(cellType || "td");
+        cell.textContent = values[i];
+        row.appendChild(cell);
+      }
+      return row;
+    }
+
+    // Returns the saved grade for a student and subject, or null
+    function findGrade(studentId, subject) {
+      for (var i = 0; i < grades.length; i++) {
+        if (grades[i].studentId === studentId && grades[i].subject === subject) {
+          return grades[i];
+        }
+      }
+      return null;
+    }
+
+    function findTeacher() {
+      for (var i = 0; i < users.length; i++) {
+        if (users[i].username === session.username) {
+          return users[i];
+        }
+      }
+      return null;
+    }
+
+    function clearGradeTable() {
+      loadedStudents = [];
+      gradeBody.innerHTML = "";
+      gradeMessage.textContent = "";
+      saveButton.disabled = true;
+    }
+
+    // ---------- Cascading filters ----------
+    function fillSubjects(teacher) {
+      addOption(subjectSelect, "", "-- Select subject --");
+      for (var i = 0; i < teacher.subjects.length; i++) {
+        addOption(subjectSelect, teacher.subjects[i], teacher.subjects[i]);
+      }
+    }
+
+    // Only classes with a student taking the chosen subject are listed
+    function fillClasses() {
+      var subject = subjectSelect.value;
+      var added = [];
+
+      classSelect.innerHTML = "";
+      addOption(classSelect, "", "-- Select class --");
+
+      for (var i = 0; i < students.length; i++) {
+        var group = students[i].classGroup;
+        if (students[i].subjects.includes(subject) && !added.includes(group)) {
+          addOption(classSelect, group, group);
+          added.push(group);
+        }
+      }
+
+      classSelect.disabled = subject === "";
+      loadButton.disabled = true;
+      clearGradeTable();
+    }
+
+    function handleClassChange() {
+      loadButton.disabled = classSelect.value === "";
+      clearGradeTable();
+    }
+
+    // ---------- Batch grade entry ----------
+    function loadStudents() {
+      clearGradeTable();
+      loadedSubject = subjectSelect.value;
+
+      for (var i = 0; i < students.length; i++) {
+        var student = students[i];
+        if (student.classGroup !== classSelect.value ||
+            !student.subjects.includes(loadedSubject)) {
+          continue;
+        }
+
+        var row = addRow(gradeBody, [student.id, student.name]);
+        var input = document.createElement("input");
+        input.type = "number";
+        input.id = "score" + student.id;
+        input.min = 0;
+        input.max = 100;
+        input.step = 1;
+        input.setAttribute("aria-label", "Score for " + student.name);
+
+        var saved = findGrade(student.id, loadedSubject);
+        if (saved !== null) {
+          input.value = saved.score;
+        }
+
+        row.insertCell().appendChild(input);
+        loadedStudents.push(student);
+      }
+
+      saveButton.disabled = loadedStudents.length === 0;
+    }
+
+    // The browser checks min, max and step before this runs
+    function saveGrades(event) {
+      event.preventDefault();
+      var count = 0;
+
+      // Re-read first so grades saved elsewhere are not overwritten
+      grades = JSON.parse(localStorage.getItem("portalGrades")) || [];
+
+      for (var i = 0; i < loadedStudents.length; i++) {
+        var id = loadedStudents[i].id;
+        var value = document.getElementById("score" + id).value;
+
+        // Blank boxes are skipped
+        if (value === "") {
+          continue;
+        }
+
+        var existing = findGrade(id, loadedSubject);
+        if (existing !== null) {
+          existing.score = Number(value);
+        } else {
+          grades.push({ studentId: id, subject: loadedSubject, score: Number(value) });
+        }
+        count++;
+      }
+
+      localStorage.setItem("portalGrades", JSON.stringify(grades));
+      gradeMessage.textContent = count + " grade(s) saved for " + loadedSubject + ".";
+      reportCard.innerHTML = ""; // old report may be out of date
+    }
+
+    // ---------- Report card ----------
+    function fillStudents(teacher) {
+      addOption(studentSelect, "", "-- Select student --");
+      for (var i = 0; i < students.length; i++) {
+        // Only students who take one of this teacher's subjects
+        var isTaught = students[i].subjects.some(function (subject) {
+          return teacher.subjects.includes(subject);
+        });
+        if (isTaught) {
+          addOption(studentSelect, students[i].id,
+                    students[i].id + " - " + students[i].name);
+        }
+      }
+    }
+
+    function getLetterGrade(score) {
+      if (score >= 80) { return "A"; }
+      if (score >= 70) { return "B"; }
+      if (score >= 60) { return "C"; }
+      if (score >= 50) { return "D"; }
+      return "F";
+    }
+
+    function addLine(tagName, text) {
+      var element = document.createElement(tagName);
+      element.textContent = text;
+      reportCard.appendChild(element);
+    }
+
+    function generateReport() {
+      reportCard.innerHTML = "";
+
+      var student = students.find(function (item) {
+        return item.id === studentSelect.value;
+      });
+      if (!student) {
+        addLine("p", "Please select a student.");
+        return;
+      }
+
+      addLine("h3", "Hampton School Report Card");
+      addLine("p", "Student: " + student.name + " (" + student.id + ")");
+      addLine("p", "Class: " + student.classGroup + " | " + student.semester);
+
+      var table = document.createElement("table");
+      var body = table.createTBody();
+      addRow(body, ["Subject", "Score", "Grade"], "th");
+
+      var total = 0;
+      var graded = 0;
+
+      for (var i = 0; i < student.subjects.length; i++) {
+        var grade = findGrade(student.id, student.subjects[i]);
+        if (grade === null) {
+          addRow(body, [student.subjects[i], "Not graded", "-"]);
+        } else {
+          var score = Number(grade.score);
+          addRow(body, [student.subjects[i], score, getLetterGrade(score)]);
+          total += score;
+          graded++;
+        }
+      }
+      reportCard.appendChild(table);
+
+      if (graded === 0) {
+        addLine("p", "No grades have been entered yet.");
+        return;
+      }
+
+      var average = total / graded;
+      addLine("p", "Subjects graded: " + graded + " of " + student.subjects.length);
+      addLine("p", "Average: " + average.toFixed(1) + "%");
+      addLine("p", "Overall grade: " + getLetterGrade(average));
+      addLine("p", "Result: " + (average >= 50 ? "Pass" : "Fail"));
+    }
+
+    // ---------- Start up ----------
+    function logout() {
+      sessionStorage.removeItem("portalSession");
+      window.location.replace(loginPage);
+    }
+
+    function startPage() {
+      // Only a logged in teacher can see this page
+      if (session === null || session.role !== "Teacher") {
+        window.location.replace(loginPage);
+        return;
+      }
+      var teacher = findTeacher();
+      if (teacher === null) {
+        logout();
+        return;
+      }
+
+      document.getElementById("welcomeText").textContent = "Welcome, " + teacher.name;
+      fillSubjects(teacher);
+      addOption(classSelect, "", "-- Select class --");
+      fillStudents(teacher);
+
+      subjectSelect.addEventListener("change", fillClasses);
+      classSelect.addEventListener("change", handleClassChange);
+      loadButton.addEventListener("click", loadStudents);
+      document.getElementById("gradeForm").addEventListener("submit", saveGrades);
+      document.getElementById("reportButton").addEventListener("click", generateReport);
+      document.getElementById("printButton").addEventListener("click", function () {
+        window.print();
+      });
+    }
+
+    startPage();
+  </script>
+</body>
+</html>

@@ -1,0 +1,302 @@
+<!--
+  Hampton School Portal - Administrator Dashboard (admin.html)
+  CIT2011 Web Programming Group Project
+  Group Members:
+    Jaheim Hall   ID: 2101766
+    Jaya Beckford ID: 2301522
+    Dante Morris  ID: 2407185
+    Kevaughn West ID: 1807925
+  Lab Day & Time: Monday 6-9
+  School: Hampton School, Malvern, St. Elizabeth, Jamaica
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrator Dashboard | Hampton School Portal</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <div class="topbar">
+        <div class="container">
+            <span>ADMINISTRATOR PORTAL</span>
+            <a href="mailto:hamptonschool.high.seh@moey.gov.jm">hamptonschool.high.seh@moey.gov.jm</a>
+            <a href="tel:8769665161">876-966-5161</a>
+        </div>
+    </div>
+
+    <header>
+        <div class="container">
+            <a href="index.html" class="brand">
+            <span class="logo">H</span>
+            <div>
+                <h1>Hampton School</h1>
+                <p>Where Women Change the Landscape</p>
+            </div>
+            </a>
+
+            <nav class="menu" id="menu">
+                <a href="index.html">HOME</a>
+                <a href="#registry">STUDENT REGISTRY</a>
+                <a href="#grades">ACADEMIC MATRIX</a>
+                <a href="#ledger">FEE LEDGER</a>
+                <a href="login.html">LOG OUT</a>
+            </nav>
+
+        <button type="button" class="toggle" id="toggle" onclick="toggleMenu()">&#9776;</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="banner">
+        <div class="container">
+            <h2>Administrator Dashboard</h2>
+            <p>Register and update students, and record their grades for each subject.</p>
+
+            <div class="summary">
+                <div class="box">
+                    <span class="number" id="total">0</span>
+                    <span>Registered Students</span>
+                </div>
+                <div class="box">
+                    <span class="number" id="active">0</span>
+                    <span>Active Students</span>
+                </div>
+                <div class="box">
+                    <span class="number" id="inactive">0</span>
+                    <span>Inactive Students</span>
+                </div>
+                <div class="box">
+                    <span class="number" id="graded">0</span>
+                    <span>Grades Recorded</span>
+            </div>
+            </div>
+            </div>
+        </section>
+
+        <!-- Student Registration -->
+        <section class="section" id="registry">
+            <div class="container">
+                <h2 class="title">Student Registry</h2>
+                <p class="intro">Register a new student or select Edit in the table below to update a profile. Fields marked * are required.</p>
+
+                <div class="panel">
+                <h3 id="heading">Register New Student</h3>
+
+                <form id="registration" onsubmit="saveStudent(event)" novalidate>
+                    <div class="grid">
+                    <div class="field">
+                        <label for="studentId">Student ID *</label>
+                        <input type="text" id="studentId" maxlength="7" placeholder="HS26001">
+                        <span id="studentIdError" class="error"></span>
+                    </div>
+
+                    <div class="field">
+                        <label for="dob">Date of Birth *</label>
+                        <input type="date" id="dob">
+                        <span id="dobError" class="error"></span>
+                    </div>
+
+                    <div class="field">
+                        <label for="firstName">First Name *</label>
+                        <input type="text" id="firstName" maxlength="30">
+                        <span id="firstNameError" class="error"></span>
+                    </div>
+
+                    <div class="field">
+                        <label for="lastName">Last Name *</label>
+                        <input type="text" id="lastName" maxlength="30">
+                        <span id="lastNameError" class="error"></span>
+                    </div>
+
+                    <div class="field">
+                        <label for="level">Form *</label>
+                        <select id="level">
+                            <option value="">-- Select Form --</option>
+                            <option value="Form 1">Form 1</option>
+                            <option value="Form 2">Form 2</option>
+                            <option value="Form 3">Form 3</option>
+                            <option value="Form 4">Form 4</option>
+                            <option value="Form 5">Form 5</option>
+                            <option value="Form 6">Form 6</option>
+                        </select>
+                        <span id="levelError" class="error"></span>
+                    </div>
+
+                    <div class="field">
+                        <label for="semester">Enrolment Semester *</label>
+                        <select id="semester">
+                            <option value="">-- Select Semester --</option>
+                            <option value="2026-2027 Semester 1">2026-2027 Semester 1</option>
+                            <option value="2026-2027 Semester 2">2026-2027 Semester 2</option>
+                            <option value="2027-2028 Semester 1">2027-2028 Semester 1</option>
+                        </select>
+                        <span id="semesterError" class="error"></span>
+                    </div>
+
+                    <div class="field">
+                        <label for="email">Parent/Guardian Email *</label>
+                        <input type="email" id="email" maxlength="60" placeholder="jaheimhall11@gmail.com">
+                        <span id="emailError" class="error"></span>
+                    </div>
+
+                    <div class="field">
+                        <label for="phone">Parent/Guardian Phone *</label>
+                        <input type="tel" id="phone" maxlength="12" placeholder="876-556-0920">
+                        <span id="phoneError" class="error"></span>
+                    </div>
+
+                    <div class="field">
+                        <label for="status">Status *</label>
+                        <select id="status">
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                        </select>
+                    </div>
+                    </div>
+
+                    <p id="message" class="status"></p>
+
+                    <div class="buttons">
+                        <button type="submit" id="register" class="button">Register Student</button>
+                        <button type="button" id="cancel" class="button grey" onclick="resetForm()" hidden>Cancel Edit</button>
+                    </div>
+                </form>
+                </div>
+
+                <div class="panel">
+                    <h3>Registered Students</h3>
+
+                <div class="filters">
+                <div class="field">
+                    <label for="search">Search by name or ID</label>
+                    <input type="text" id="search" placeholder="e.g. Brown or HS26001" oninput="showStudents()">
+                </div>
+                <div class="field">
+                    <label for="filter">Show semester</label>
+                    <select id="filter" onchange="showStudents()">
+                        <option value="All">All Semesters</option>
+                        <option value="2026-2027 Semester 1">2026-2027 Semester 1</option>
+                        <option value="2026-2027 Semester 2">2026-2027 Semester 2</option>
+                        <option value="2027-2028 Semester 1">2027-2028 Semester 1</option>
+                    </select>
+                </div>
+                </div>
+
+                <div class="scroll">
+                    <table>
+                    <thead>
+                        <tr>
+                        <th>Student ID</th>
+                        <th>Name</th>
+                        <th>Form</th>
+                        <th>Semester</th>
+                        <th>Guardian Email</th>
+                        <th>Guardian Phone</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="students"></tbody>
+                    </table>
+                </div>
+                </div>
+            </div>
+        </section>
+
+        <!--Storing of Academic Grades-->
+        <section class="section light" id="grades">
+            <div class="container">
+                <h2 class="title">Academic Matrix</h2>
+                <p class="intro">Choose a semester and form, enter each score out of 100, then select Save Grades. Leave a box empty if the grade is not ready yet.</p>
+
+            <div class="panel">
+            <div class="filters">
+            <div class="field">
+                <label for="term">Semester</label>
+                <select id="term" onchange="showGrades()">
+                <option value="All">All Semesters</option>
+                <option value="2026-2027 Semester 1">2026-2027 Semester 1</option>
+                <option value="2026-2027 Semester 2">2026-2027 Semester 2</option>
+                <option value="2027-2028 Semester 1">2027-2028 Semester 1</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="year">Form</label>
+                <select id="year" onchange="showGrades()">
+                <option value="All">All Forms</option>
+                <option value="Form 1">Form 1</option>
+                <option value="Form 2">Form 2</option>
+                <option value="Form 3">Form 3</option>
+                <option value="Form 4">Form 4</option>
+                <option value="Form 5">Form 5</option>
+                <option value="Form 6">Form 6</option>
+                </select>
+            </div>
+            </div>
+
+            <div class="scroll">
+                <table class="matrix">
+                <thead>
+                <tr>
+                <th>Student ID</th>
+                <th>Name</th>
+                <th>English</th>
+                <th>Mathematics</th>
+                <th>Biology</th>
+                <th>Chemistry</th>
+                <th>History</th>
+                <th>Info. Tech.</th>
+                <th>Average</th>
+                <th>Grade</th>
+                </tr>
+                </thead>
+                <tbody id="matrix"></tbody>
+                </table>
+                </div>
+
+                <p class="key">Grade scale: A (80-100), B (70-79), C (60-69), D (50-59), F (below 50)</p>
+                <p id="notice" class="status"></p>
+
+            <div class="buttons">
+                <button type="button" id="save" class="button" onclick="saveGrades()">Save Grades</button>
+            </div>
+            </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+    <div class="container columns">
+    <div>
+        <h3>ABOUT US</h3>
+        <p>Hampton School is an all-girls boarding school located in Malvern, Jamaica.</p>
+        <ul>
+        <li>hamptonschool.high.seh@moey.gov.jm</li>
+        <li>876-966-5161</li>
+        <li>Hampton School, Malvern, St. Elizabeth, Jamaica</li>
+        </ul>
+    </div>
+    <div>
+        <h3>ADMIN MENU</h3>
+        <ul>
+            <li><a href="#registry">Student Registry</a></li>
+            <li><a href="#grades">Academic Matrix</a></li>
+            <li><a href="login.html">Log Out</a></li>
+            </ul>
+            </div>
+    </div>
+    <div class="bottom">
+        <div class="container">
+            <p>Copyright &copy; 2026 Hampton School, All Rights Reserved</p>
+             <p>CIT2011 Group Project - Administrator Dashboard</p>
+        </div>
+    </div>
+    </footer>
+
+    <script src="admin.js"></script>
+</body>
+</html>
