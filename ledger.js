@@ -1,12 +1,11 @@
 /*
-   Hampton School Portal - Administrator Dashboard (admin.html)
   CIT2011 Web Programming Group Project
   Group Members:
     Jaheim Hall   ID: 2101766
     Jaya Beckford ID: 2301522
     Dante Morris  ID: 2407185
     Kevaughn West ID: 1807925
-  Lab Day & Time: Monday 6-9
+  Lab Day & Time: Monday 6-8
   School: Hampton School, Malvern, St. Elizabeth, Jamaica
 */
 
