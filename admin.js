@@ -9,7 +9,7 @@
   Lab Day & Time: Monday 6-9
   School: Hampton School, Malvern, St. Elizabeth, Jamaica
 */
-// storage keys for the student list and the grades list
+// storage keys 
 const STUDENT_KEY = "hamptonStudents";
 const GRADE_KEY = "hamptonGrades";
 
